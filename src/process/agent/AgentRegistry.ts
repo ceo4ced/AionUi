@@ -13,7 +13,12 @@ import type {
   NanobotDetectedAgent,
   OpenClawDetectedAgent,
   RemoteDetectedAgent,
+  SpaceclawDetectedAgent,
 } from '@/common/types/detectedAgent';
+import {
+  DEFAULT_MODULE_NAME,
+  DEFAULT_SPACETIME_URI,
+} from '@process/agent/spaceclaw/types';
 import { isAgentKind } from '@/common/types/detectedAgent';
 import type { RemoteAgentConfig } from '@process/agent/remote/types';
 
@@ -56,6 +61,24 @@ class AgentRegistry {
       kind: 'gemini',
       available: true,
       backend: 'gemini',
+    };
+  }
+
+  /**
+   * SpaceClaw — SpacetimeDB-native agent runtime. Always listed; marked
+   * `available` once a local SpacetimeDB instance hosting the brain
+   * module is reachable. The actual SDK wiring lives in
+   * `@process/agent/spaceclaw/SpaceclawAdapter`.
+   */
+  private createSpaceclawAgent(): SpaceclawDetectedAgent {
+    return {
+      id: 'spaceclaw',
+      name: 'SpaceClaw',
+      kind: 'spaceclaw',
+      available: true,
+      backend: 'spaceclaw',
+      spacetimeUri: DEFAULT_SPACETIME_URI,
+      moduleName: DEFAULT_MODULE_NAME,
     };
   }
 
@@ -149,6 +172,7 @@ class AgentRegistry {
   // prettier-ignore
   private merge(): void {
     this.detectedAgents = this.deduplicate([
+      this.createSpaceclawAgent(),
       this.createAionrsAgent(),
       this.createGeminiAgent(),
       ...this.builtinAgents,

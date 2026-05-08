@@ -14,6 +14,7 @@ export type {
   AionrsDetectedAgent,
   NanobotDetectedAgent,
   OpenClawDetectedAgent,
+  SpaceclawDetectedAgent,
   RemoteAgentProtocol,
   RemoteAgentAuthType,
 } from '@/common/types/detectedAgent';
